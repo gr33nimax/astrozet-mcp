@@ -1,0 +1,15 @@
+{
+  "name": "astrozet-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP server built around C:\\ZET 9 (native swedll32.dll bridge, Swiss Ephemeris, ZET aspects/DBase/ATLAS/dignities/parts/Russian interpretation libraries)",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "build:bridge": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force bin | Out-Null; & 'C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\csc.exe' /nologo /platform:x86 /target:exe /optimize+ /out:bin\\zet-sweph-bridge.exe bridge\\ZetSwephBridge.cs\"",
+    "start": "node src/server.mjs",
+    "test": "node test/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

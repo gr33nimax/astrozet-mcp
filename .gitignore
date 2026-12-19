@@ -1,0 +1,7 @@
+node_modules/
+bin/
+.kiro/
+.env
+*.log
+*.zbs
+*.dat
